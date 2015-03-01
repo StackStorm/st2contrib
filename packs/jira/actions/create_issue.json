@@ -3,7 +3,7 @@
     "runner_type": "run-local",
     "description": "Create JIRA issue action.",
     "enabled": true,
-    "entry_point": "jira/create_issue.py",
+    "entry_point": "create_issue.py",
     "parameters": {
         "jira_server": {
             "type": "string",
