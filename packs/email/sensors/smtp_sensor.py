@@ -1,6 +1,15 @@
 import eventlet
-import smtpd
+
+eventlet.monkey_patch(
+    os=True,
+    select=True,
+    socket=True,
+    thread=True,
+    time=True)
+
 from eventlet.green import asyncore
+import json
+import smtpd_green as smtpd
 from flanker import mime
 
 from st2reactor.sensor.base import Sensor
@@ -9,12 +18,6 @@ __all__ = [
     'SMTPSensor'
 ]
 
-eventlet.monkey_patch(
-    os=True,
-    select=True,
-    socket=True,
-    thread=True,
-    time=True)
 
 class SMTPSensor(Sensor):
     def __init__(self, sensor_service, config=None):
@@ -25,7 +28,7 @@ class SMTPSensor(Sensor):
         self._logger = self._sensor_service.get_logger(__name__)
         self._server = None
         self._listen_ip = self._config.get('smtp_listen_ip', '127.0.0.1')
-        self._listen_port = self._config.get('smtp_listen_port', 25)
+        self._listen_port = self._config.get('smtp_listen_port', 1025)
 
     def setup(self):
         self._logger.debug('[SMTPSensor]: entering setup')
@@ -50,6 +53,7 @@ class SMTPSensor(Sensor):
 
     def remove_trigger(self, trigger):
         pass
+
 
 class St2SMTPServer(smtpd.SMTPServer):
     def __init__(self, localaddr, remoteaddr, sensor_service, logger, trigger):
