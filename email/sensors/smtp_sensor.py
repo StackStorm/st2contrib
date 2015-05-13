@@ -7,11 +7,12 @@
 #       - body
 #       - attachments
 import eventlet
-import asyncore
+import json
 import smtpd
+from eventlet.green import asyncore
 from flanker import mime
 
-from st2reactor.sensor.base import PollingSensor
+from st2reactor.sensor.base import Sensor
 
 __all__ = [
     'SMTPSensor'
@@ -24,24 +25,26 @@ eventlet.monkey_patch(
     thread=True,
     time=True)
 
-class SMTPSensor(PollingSensor):
-    def __init__(self, sensor_service, config=None, poll_interval=1):
+
+class SMTPSensor(Sensor):
+    def __init__(self, sensor_service, config=None):
         super(SMTPSensor, self).__init__(sensor_service=sensor_service,
-                                         config=config,
-					 poll_interval=poll_interval)
+                                         config=config)
 
         self._trigger = 'email.message'
         self._logger = self._sensor_service.get_logger(__name__)
+        self._server = None
 
     def setup(self):
-        self._server = St2SMTPServer(localaddr=('127.0.0.1', 25),
+        pass
+
+    def run(self):
+        asyncore.loop()
+        self._server = St2SMTPServer(localaddr=('127.0.0.1', 2501),
                                      remoteaddr=None,
                                      sensor_service=self._sensor_service,
                                      logger=self._logger,
                                      trigger=self._trigger)
-
-    def poll(self):
-        asyncore.loop()
 
     def cleanup(self):
         pass
@@ -54,6 +57,7 @@ class SMTPSensor(PollingSensor):
 
     def remove_trigger(self, trigger):
         pass
+
 
 class St2SMTPServer(smtpd.SMTPServer):
     def __init__(self, localaddr, remoteaddr, sensor_service, logger, trigger):
