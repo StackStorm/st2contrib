@@ -6,13 +6,9 @@ description: "Notification rule to send messages to Hubot"
 trigger:
   pack: "chatops"
   type: "core.st2.generic.notifytrigger"
-criteria:
-  trigger.channel:
-    pattern: "hubot"
-    type: "equals"
 action:
   ref: hubot.post_result
   parameters:
-    channel: "{{trigger.data.source_channel}}"
+    channel: "{{trigger.channel}}"
     user: "{{trigger.data.user}}"
     result: "{{trigger}}"
