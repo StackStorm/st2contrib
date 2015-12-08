@@ -19,6 +19,10 @@ install:
   - pip install --upgrade pip
 script:
   - ./scripts/travis.sh
+addons:
+  apt:
+    packages:
+      - git
 notifications:
   email:
     - eng@stackstorm.com
