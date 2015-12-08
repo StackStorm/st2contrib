@@ -32,7 +32,7 @@ packs-tests: requirements .clone_st2_repo .packs-tests
 	@echo "==================== pylint ===================="
 	@echo
 	# Scans directory for all changes in current branch from master, and filters out only packs that have changed.
-	. $(VIRTUALENV_DIR)/bin/activate; for pack in "$(CHANGED_PACKS)"; do if [ -n "$$pack" ]; then scripts/pylint-pack.sh $(ROOT_DIR)/$$pack; fi; done
+	. $(VIRTUALENV_DIR)/bin/activate; for pack in "$(CHANGED_PACKS)"; do if [ -n "$$pack" ]; then scripts/pylint-pack.sh $$pack; fi; done
 
 .PHONY: flake8
 flake8: requirements
@@ -40,22 +40,22 @@ flake8: requirements
 	@echo "==================== flake8 ===================="
 	@echo
 	# Scans directory for all changes in current branch from master, and filters out only python files that have changed.
-	. $(VIRTUALENV_DIR)/bin/activate; for file in "${CHANGED_PY}"; do if [ -n "$$pack" ]; then flake8 --config ./.flake8 $(ROOT_DIR)/$$file; fi; done
+	. $(VIRTUALENV_DIR)/bin/activate; for file in "${CHANGED_PY}"; do if [ -n "$$file" ]; then flake8 --config ./.flake8 $$file; fi; done
 
 .PHONY: configs-check
 configs-check: requirements
 	@echo
 	@echo "==================== configs-check ===================="
 	@echo
-	. $(VIRTUALENV_DIR)/bin/activate; for file in "$(CHANGED_YAML)"; do if [ -n "$$file" ]; then ./scripts/validate-yaml-file.sh $(ROOT_DIR)/$$file; fi; done
-	. $(VIRTUALENV_DIR)/bin/activate; for file in "$(CHANGED_JSON)"; do if [ -n "$$file" ]; then ./scripts/validate-json-file.sh $(ROOT_DIR)/$$file; fi; done
+	. $(VIRTUALENV_DIR)/bin/activate; for file in "$(CHANGED_YAML)"; do if [ -n "$$file" ]; then ./scripts/validate-yaml-file.sh $$file; fi; done
+	. $(VIRTUALENV_DIR)/bin/activate; for file in "$(CHANGED_JSON)"; do if [ -n "$$file" ]; then ./scripts/validate-json-file.sh $$file; fi; done
 
 .PHONY: metadata-check
 metadata-check: requirements
 	@echo
 	@echo "==================== metadata-check ===================="
 	@echo
-	. $(VIRTUALENV_DIR)/bin/activate; for file in "$(CHANGED_PACKS)"; do if [ -n "$$pack" ]; then ${ROOT_DIR}/scripts/validate-pack-metadata-exists.sh $(ROOT_DIR)$$pack; fi; done
+	. $(VIRTUALENV_DIR)/bin/activate; for pack in "$(CHANGED_PACKS)"; do if [ -n "$$pack" ]; then ${ROOT_DIR}/scripts/validate-pack-metadata-exists.sh $$pack; fi; done
 
 .PHONY: .packs-tests
 .packs-tests:

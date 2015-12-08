@@ -1,5 +1,5 @@
-### Place configuration data for your pack here.
 ---
-brand: ""
-email: ""
-api_token: ""
+brand: stackstorm
+email: estee@stackstorm.com
+api_token: db9f20f7a88b2c445ee0a6fd9a7b9cb2d182653b96faddc7122634aeb6a2762e
+

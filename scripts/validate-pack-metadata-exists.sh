@@ -1,18 +1,13 @@
 #!/usr/bin/env bash
 
-PACKS=$1
+PACK_DIR=$1
+PACK_NAME=$(basename $PACK_DIR)
 
-for pack in $PACKS; do
-    pack=$(basename "${pack}")
+if [ ${PACK_NAME} == "linux" ]; then
+    exit 0;
+fi
 
-    if [ ${pack} == "linux" ]; then
-        continue
-    fi
-
-    if [ ! -e "${pack}/pack.yaml" ]; then
-        echo "Pack "${pack}" is missing pack.yaml file"
-        exit 1;
-    fi
-done
-
-exit 0
+if [ ! -e "${PACK_DIR}/pack.yaml" ]; then
+    echo "Pack "${pack}" is missing pack.yaml file"
+    exit 1;
+fi
