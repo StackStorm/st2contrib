@@ -17,4 +17,4 @@
           text:
             type: "string"
           timestamp:
-            type: "integer"
+            type: "string"
