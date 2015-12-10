@@ -117,7 +117,7 @@ class SlackSensor(PollingSensor):
 
         for item in result:
             item_type = item['type']
-            item_timestamp = int(float(item.get('ts', 0)))
+            item_timestamp = int(item.get('ts', 0))
 
             if (existing_last_message_timestamp and
                     item_timestamp <= existing_last_message_timestamp):
@@ -179,7 +179,8 @@ class SlackSensor(PollingSensor):
                 'topic': channel_info['topic']['value'],
                 'is_group': channel_info.get('is_group', False),
             },
-            'timestamp': int(float(data['ts'])),
+            'timestamp': int(string.replace(data['ts'], '.', ''))),
+            'timestamp_raw': data['ts'],
             'text': text
         }
 
