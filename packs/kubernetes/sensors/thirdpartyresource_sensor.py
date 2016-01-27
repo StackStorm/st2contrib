@@ -4,7 +4,7 @@ from st2common.util import isotime
 from st2reactor.sensor.base import PollingSensor
 
 KUBERNETES_MASTER_URL='https://master.dev.prsn.io'
-auth = 'admin:Bahvau9wHFhqzgqB'
+auth = 'admin:'
 #token = 'admin'
 encoded_auth = base64.b64encode(auth)
 Configuration.ssl_verify = False
