@@ -1,5 +1,0 @@
----
-  class_name: "KubernetesSensorsApi"
-  entry_point: "thirdpartyresource.py"
-  description: "Sensor which polls Kubernetes API for new thirdpartyresource."
-  poll_interval: 30
