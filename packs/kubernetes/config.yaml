@@ -1,3 +1,0 @@
----
-    auth: "user:password"
-    kubernetes_api_url: "https://kube_api_url"
