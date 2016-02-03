@@ -13,6 +13,8 @@ class KubernetesSensorApi(PollingSensor):
         super(KubernetesSensorApi, self).__init__(sensor_service=sensor_service,
                                                   config=config,
                                                   poll_interval=poll_interval)
+#        kvps = self._sensor_service.list_values(local=False)
+#        print(kvps)
     def setup(self):
         KUBERNETES_API_URL = self._config['kubernetes_api_url']
         auth = self._config['auth']
@@ -24,7 +26,14 @@ class KubernetesSensorApi(PollingSensor):
     def poll(self):
         client = self.client
         api_beta1 = apis.ApisextensionsvbetaApi(client)
-        print(api_beta1.list_third_party_resource())
+        j = api_beta1.list_third_party_resource()
+
+        # Get a list of names from thirdpartyresource and populate them into the local datastore
+        for i in xrange(len(j.items)):
+            data_object = j.items[i].metadata.name
+            self._sensor_service.set_value(name=('db' + str(i)), value=str(data_object))
+            kvps = self._sensor_service.list_values()
+            print(kvps)
         pass
 
     def cleanup(self):
