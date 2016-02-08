@@ -1,14 +1,5 @@
 ---
-  class_name: "KubernetesSensorApi"
+  class_name: "ThirdPartyResource"
   entry_point: "thirdpartyresource.py"
   description: "Sensor which watches Kubernetes API for new thirdpartyresource."
   poll_interval: 30
-  trigger_types:
-    -
-      name: "dbs"
-      description: "Trigger which contains name of a particular database."
-      payload_schema:
-        type: "object"
-        properties:
-          db_name:
-            type: "string"

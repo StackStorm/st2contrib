@@ -1,21 +1,30 @@
 #!/usr/bin/env python
 import base64
-import sys
 import json
+import requests
+import yaml
+import argparse
+import os, sys
+import pprint
 import ast
-from StringIO import StringIO
+from labels import Labels
 from swagger_client import *
 from swagger_client_beta1 import *
+
+
 # from git@github.com:mward29/python-k8sclient.git
 
 from st2reactor.sensor.base import PollingSensor
 
 
-class KubernetesSensorApi(PollingSensor):
+class ThirdPartyResource(PollingSensor):
     def __init__(self, sensor_service, config=None, poll_interval=None):
-        super(KubernetesSensorApi, self).__init__(sensor_service=sensor_service,
+        super(ThirdPartyResource, self).__init__(sensor_service=sensor_service,
                                                   config=config,
                                                   poll_interval=poll_interval)
+#        self._labels = self._config['labels'].get('thirdpartyresource', [])
+
+
     def setup(self):
         KUBERNETES_API_URL = self._config['kubernetes_api_url']
         auth = self._config['auth']
@@ -25,27 +34,25 @@ class KubernetesSensorApi(PollingSensor):
         pass
 
     def poll(self):
-        global labels
         client = self.client
         api_beta1 = apis.ApisextensionsvbetaApi(client)
-        j = api_beta1.list_third_party_resource()
-    #    print(j)
-        # Get a list of names from thirdpartyresource and populate them into the local datastore
-        for i in xrange(len(j.items)):
-            data = j.items[i].metadata
-        #    print(data)
-            data_object = j.items[i].metadata.name
-            resource_version = j.items[i].metadata.resource_version
-            labels = j.items[i].metadata.labels
-            annotations = j.items[i].metadata.annotations
-        #    print(labels_raw)
-            if labels is not None:
-                io = json.dumps(labels)
-                n = json.loads(io)
-                l = ast.literal_eval(n)
-                print(type(l))
-                print l
+        d = api_beta1.list_third_party_resource().to_dict()
+        d_list = d['items']
+        for i in xrange(len(d_list)):
+            description = d_list[i]['description']
+            metadata = d_list[i]['metadata']
+            versions = d_list[i]['versions']
+            l = d_list[i]['metadata']['labels']
+            a = d_list[i]['metadata']['annotations']
+            if l is not None:
+                labels = ast.literal_eval(l)
+            if a is not None:
+                annotations = ast.literal_eval(a)
 
+        labels_config = self._config['labels']['thirdpartyresource']
+        pprint.pprint(labels_config)
+
+        #    self._sensor_service.set_value(name=('db' + str(resource_version)), value=str(data_object + "_" + resource_version))
         pass
 
     def cleanup(self):
@@ -62,28 +69,3 @@ class KubernetesSensorApi(PollingSensor):
 
     def _process_message(self, message):
         pass
-
-        #    print(data_str)
-        #    newstr = data_str.replace("u\'", "\'")
-    #        for x in data_dict:
-    #            print x
-
-        #    print(data_dict + "&&&&&&&&&&&&&&&&&&&&&&&")
-    #        labels = list(j.items[i].metadata.labels)
-    #        print(labels + "---------------------------------------")
-            #    for l in xrange(len(j.items.metadata)):
-            #        label_object = j.items[i].metadata.labels[l]
-            #        print(label_object + "-------------------------------------")
-                #print(j.items[i].metadata.labels + " -----------------------------------")
-                #print(data)
-                #        app = SwaggerApp._create_('https://master.michael.prsn.io/swaggerapi/api/v1')
-
-
-
-                #print n['object']
-            #labels_object = json.load(n)
-        #    data_str = str(j.items[i].metadata.labels)
-        #    self._sensor_service.set_value(name=('db' + str(resource_version)), value=str(data_object + "_" + resource_version))
-        #    kvps = self._sensor_service.list_values()
-        #    print(resource_version)
-        #    print(kvps)

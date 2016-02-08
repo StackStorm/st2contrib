@@ -6,7 +6,7 @@ setup:
 interval: 20
 st2_user_data: "/opt/stackstorm/packs/aws/actions/scripts/bootstrap_user.sh"
 
-service_notifications_sensor:
+labels:
   host: "localhost"
   port: 12345
   path: "/my-path"
