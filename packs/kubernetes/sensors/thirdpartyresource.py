@@ -10,8 +10,6 @@ import ast
 from labels import Labels
 from swagger_client import *
 from swagger_client_beta1 import *
-
-
 # from git@github.com:mward29/python-k8sclient.git
 
 from st2reactor.sensor.base import PollingSensor
@@ -39,21 +37,18 @@ class ThirdPartyResource(PollingSensor):
         d = api_beta1.list_third_party_resource().to_dict()
         d_list = d['items']
         for i in xrange(len(d_list)):
-            description = d_list[i]['description']
+            name =  d_list[i]['metadata']['name']
+            uid = d_list[i]['metadata']['uid']
             metadata = d_list[i]['metadata']
             versions = d_list[i]['versions']
-            l = d_list[i]['metadata']['labels']
-            a = d_list[i]['metadata']['annotations']
-            if l is not None:
-                labels = ast.literal_eval(l)
-            if a is not None:
-                annotations = ast.literal_eval(a)
-
-        labels_config = self._config['labels']['thirdpartyresource']
-        pprint.pprint(labels_config)
-
-        #    self._sensor_service.set_value(name=('db' + str(resource_version)), value=str(data_object + "_" + resource_version))
+#            pprint.pprint(name)
+#            pprint.pprint(uid)
+            self._sensor_service.set_value(name=(name + uid), value=(metadata))
+        kvp = self._sensor_service.list_values(prefix='mysql')
+        pprint.pprint(kvp)
         pass
+
+
 
     def cleanup(self):
         pass
@@ -69,3 +64,14 @@ class ThirdPartyResource(PollingSensor):
 
     def _process_message(self, message):
         pass
+
+#        l = d_list[i]['metadata']['labels']
+#        a = d_list[i]['metadata']['annotations']
+
+        #            if l is not None:
+        #                labels = ast.literal_eval(l)
+        #            if a is not None:
+        #                annotations = ast.literal_eval(a)
+
+            #    labels_config = self._config['labels']['thirdpartyresource']
+            #    pprint.pprint(labels_config)
