@@ -1,0 +1,5 @@
+---
+  class_name: "ThirdPartyResource"
+  entry_point: "thirdpartyresource.py"
+  description: "Sensor which watches Kubernetes API for new thirdpartyresource."
+  poll_interval: 30
