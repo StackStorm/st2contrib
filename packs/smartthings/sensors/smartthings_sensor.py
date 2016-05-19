@@ -17,7 +17,7 @@ class SmartThingsSensor(Sensor):
                                                 config=config)
 
         self._trigger = 'smartthings.event'
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
 
         self._listen_ip = self._config.get('listen_ip', '0.0.0.0')
         self._listen_port = self._config.get('listen_port', '12000')
@@ -64,7 +64,7 @@ class SmartThingsSensor(Sensor):
             payload = request.json
             self._logger.debug('[smartthings_sensor]: processing request {}'.format(payload))
 
-            self._sensor_service.dispatch(trigger=self._trigger, payload=payload)
+            self.sensor_service.dispatch(trigger=self._trigger, payload=payload)
             return ('ok', 200)
         else:
             return ('fail', 415)

@@ -29,7 +29,7 @@ class CircleCIWebhookSensor(Sensor):
         self._endpoints = self._config['endpoints']
         self.app = Flask(__name__)
         self.trigger_ref = TRIGGER_REF
-        self.log = self._sensor_service.get_logger(__name__)
+        self.log = self.sensor_service.get_logger(__name__)
 
         @self.app.route('/status')
         def status():
@@ -47,7 +47,7 @@ class CircleCIWebhookSensor(Sensor):
             payload['headers'] = self._get_headers_as_dict(request.headers)
             payload['body'] = webhook_body
 
-            response = self._sensor_service.dispatch(self.trigger_ref, payload)
+            response = self.sensor_service.dispatch(self.trigger_ref, payload)
             self.log.debug(json.dumps(response))
             return json.dumps({'response': 'triggerposted'})
 

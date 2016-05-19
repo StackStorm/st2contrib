@@ -13,7 +13,7 @@ class EventsConsumerSensor(PollingSensor):
                                                    config=config)
         self._trigger_ref = 'opscenter.event'
 
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
         self._base_url = self._config['opscenter_base_url']
 
         if not self._base_url.endswith('/'):
@@ -70,18 +70,18 @@ class EventsConsumerSensor(PollingSensor):
         return urljoin(self._base_url, self._events_url)
 
     def _get_last_timestamp(self):
-        if not self._last_timestamp and hasattr(self._sensor_service, 'get_value'):
-            self._last_timestamp = long(self._sensor_service.get_value(name='last_timestamp'))
+        if not self._last_timestamp and hasattr(self.sensor_service, 'get_value'):
+            self._last_timestamp = long(self.sensor_service.get_value(name='last_timestamp'))
 
         return self._last_timestamp
 
     def _set_last_timestamp(self, last_timestamp):
         self._last_timestamp = str(last_timestamp)
 
-        if hasattr(self._sensor_service, 'set_value'):
-            self._sensor_service.set_value(name='last_timestamp', value=last_timestamp)
+        if hasattr(self.sensor_service, 'set_value'):
+            self.sensor_service.set_value(name='last_timestamp', value=last_timestamp)
 
     def _dispatch_trigger_for_event(self, event):
         trigger = self._trigger_ref
         payload = event
-        self._sensor_service.dispatch(trigger=trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=trigger, payload=payload)

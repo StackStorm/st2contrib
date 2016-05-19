@@ -30,7 +30,7 @@ class TypeformRegistrationSensor(PollingSensor):
             config=config,
             poll_interval=poll_interval)
 
-        self.logger = self._sensor_service.get_logger(
+        self.logger = self.sensor_service.get_logger(
             name=self.__class__.__name__)
         self._trigger_pack = 'typeform'
         self._trigger_ref = '.'.join([self._trigger_pack, 'registration'])
@@ -96,7 +96,7 @@ class TypeformRegistrationSensor(PollingSensor):
         pass
 
     def _dispatch_trigger(self, trigger, data):
-        self._sensor_service.dispatch(trigger, data)
+        self.sensor_service.dispatch(trigger, data)
 
     def _get_url(self, endpoint):
         url = urllib_parse.urljoin(BASE_URL, endpoint)

@@ -53,7 +53,7 @@ class ServiceNotificationsSensor(Sensor):
         if not self._path:
             raise ValueError('path setting not configured')
 
-        self._log = self._sensor_service.get_logger(__name__)
+        self._log = self.sensor_service.get_logger(__name__)
         self._app = Flask(__name__)
 
     def setup(self):
@@ -149,4 +149,4 @@ class ServiceNotificationsSensor(Sensor):
             'payload': event_payload
         }
 
-        self._sensor_service.dispatch(trigger=trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=trigger, payload=payload)

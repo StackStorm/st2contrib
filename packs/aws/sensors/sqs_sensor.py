@@ -48,7 +48,7 @@ class AWSSQSSensor(PollingSensor):
         self.aws_secret_key = self._get_config_entry('aws_secret_access_key')
         self.aws_region = self._get_config_entry('region')
 
-        self._logger = self._sensor_service.get_logger(name=self.__class__.__name__)
+        self._logger = self.sensor_service.get_logger(name=self.__class__.__name__)
 
         self.session = None
         self.sqs_res = None
@@ -60,7 +60,7 @@ class AWSSQSSensor(PollingSensor):
             msg = self._receive_messages(queue=self._get_queue_by_name(queue))
             if msg:
                 payload = {"queue": queue, "body": msg[0].body}
-                self._sensor_service.dispatch(trigger="aws.sqs_new_message", payload=payload)
+                self.sensor_service.dispatch(trigger="aws.sqs_new_message", payload=payload)
                 msg[0].delete()
 
     def cleanup(self):
@@ -81,7 +81,7 @@ class AWSSQSSensor(PollingSensor):
         ''' Get configuration values either from Datastore or config file. '''
         config = self._config.get(prefix, None)
 
-        value = self._sensor_service.get_value('aws.%s' % (key), local=False)
+        value = self.sensor_service.get_value('aws.%s' % (key), local=False)
         if not value:
             value = config.get(key, None)
 

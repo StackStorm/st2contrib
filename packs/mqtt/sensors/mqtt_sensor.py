@@ -17,7 +17,7 @@ class MQTTSensor(Sensor):
                                          config=config)
 
         self._trigger = 'mqtt.message'
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
 
         self._client = None
         self._hostname = self._config.get('hostname', None)
@@ -97,4 +97,4 @@ class MQTTSensor(Sensor):
             'retain': msg.retain,
             'qos': msg.qos,
         }
-        self._sensor_service.dispatch(trigger=self._trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=self._trigger, payload=payload)

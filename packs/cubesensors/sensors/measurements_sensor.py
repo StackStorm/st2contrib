@@ -24,7 +24,7 @@ class CubeSensorsMeasurementsSensor(PollingSensor):
                                                             poll_interval=poll_interval)
         self._device_uids = self._config['sensor'].get('device_uids', [])
 
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
         self._device_info_cache = {}
         self._last_measurement_timestamps = {}  # maps device_uid -> last mes. timestamp
 
@@ -91,7 +91,7 @@ class CubeSensorsMeasurementsSensor(PollingSensor):
         last_measurement_timestamp = self._last_measurement_timestamps.get(device_uid, None)
         if not last_measurement_timestamp:
             name = self._get_datastore_key_name(device_uid=device_uid)
-            value = self._sensor_service.get_value(name=name)
+            value = self.sensor_service.get_value(name=name)
             self._last_measurement_timestamps[device_uid] = int(value) if value else 0
 
         return self._last_measurement_timestamps[device_uid]
@@ -103,9 +103,9 @@ class CubeSensorsMeasurementsSensor(PollingSensor):
         self._last_measurement_timestamps[device_uid] = last_measurement_timestamp
 
         name = self._get_datastore_key_name(device_uid=device_uid)
-        value = self._sensor_service.get_value(name=name)
+        value = self.sensor_service.get_value(name=name)
         value = str(last_measurement_timestamp)
-        self._sensor_service.set_value(name=name, value=value)
+        self.sensor_service.set_value(name=name, value=value)
 
         return last_measurement_timestamp
 
@@ -123,7 +123,7 @@ class CubeSensorsMeasurementsSensor(PollingSensor):
             'device_name': device_name,
             'measurements': result
         }
-        self._sensor_service.dispatch(trigger=trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=trigger, payload=payload)
 
     def _get_device_info(self, device_uid):
         response = self._session.get('%s/devices/%s' % (BASE_URL, device_uid))

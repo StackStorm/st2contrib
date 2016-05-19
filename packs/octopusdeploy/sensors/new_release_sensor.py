@@ -11,7 +11,7 @@ class NewReleaseSensor(OctopusDeploySensor):
             poll_interval=poll_interval,
             trigger_ref='octopusdeploy.new_release',
             store_key='octopusdeploy.last_release_date_str')
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
 
     def poll(self):
         self._logger.debug('Requesting list of releases')

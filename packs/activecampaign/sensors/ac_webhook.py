@@ -11,7 +11,7 @@ class ActiveCampaignWebhook(Sensor):
     Receives webhooks from ActiveCampaign. Implemented as standalone
     to be run on DMZ.
 
-    * self._sensor_service
+    * self.sensor_service
         - provides utilities like
             - get_logger() - returns logger instance specific to this sensor.
             - dispatch() for dispatching triggers into the system.
@@ -27,7 +27,7 @@ class ActiveCampaignWebhook(Sensor):
         route = '/{}/{}'.format(path, '<string:action>')
 
         self.app = Flask(__name__)
-        self.log = self._sensor_service.get_logger(__name__)
+        self.log = self.sensor_service.get_logger(__name__)
 
         @self.app.route('/status')
         def status():
@@ -41,7 +41,7 @@ class ActiveCampaignWebhook(Sensor):
             payload['body'] = request.form.to_dict(flat=True)
             payload['action'] = action
 
-            self._sensor_service.dispatch(WEBHOOK_TRIGGER_REF, payload)
+            self.sensor_service.dispatch(WEBHOOK_TRIGGER_REF, payload)
             return json.dumps({"response": "triggerposted"})
 
     def run(self):

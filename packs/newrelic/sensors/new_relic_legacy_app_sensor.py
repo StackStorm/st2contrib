@@ -67,7 +67,7 @@ class LegacyNewRelicHookSensor(Sensor):
 
     def __init__(self, sensor_service, config=None):
         self._config = config
-        self._sensor_service = sensor_service
+        self.sensor_service = sensor_service
 
         self._api_url = config.get(NR_API_URL_KEY, None)
         self._api_key = config.get(NR_API_KEY_KEY, None)
@@ -79,7 +79,7 @@ class LegacyNewRelicHookSensor(Sensor):
                                                                   NORMAL_REPORT_DELAY_KEY, 300)
 
         self._app = Flask(__name__)
-        self._log = self._sensor_service.get_logger(__name__)
+        self._log = self.sensor_service.get_logger(__name__)
         self._headers = {'X-Api-Key': self._api_key}
 
     def setup(self):
@@ -264,7 +264,7 @@ class LegacyNewRelicHookSensor(Sensor):
             self._log.exception('Failed delay dispatch. Payload %s.', payload)
 
     def _dispatch_trigger(self, trigger, payload):
-        self._sensor_service.dispatch(trigger, payload)
+        self.sensor_service.dispatch(trigger, payload)
         self._log.info('Dispatched %s with payload %s.', trigger, payload)
 
     # alert test methods

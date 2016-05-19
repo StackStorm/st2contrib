@@ -12,7 +12,7 @@ class ThirdPartyResource(Sensor):
     def __init__(self, sensor_service, config=None):
         super(ThirdPartyResource, self).__init__(sensor_service=sensor_service,
                                                  config=config)
-        self._log = self._sensor_service.get_logger(__name__)
+        self._log = self.sensor_service.get_logger(__name__)
         self.TRIGGER_REF = 'kubernetes.thirdpartyobject'
         self.client = None
 
@@ -48,7 +48,7 @@ class ThirdPartyResource(Sensor):
                 sys.exit(1)
             else:
                 self._log.debug('Triggering Dispatch Now')
-                self._sensor_service.dispatch(trigger=self.TRIGGER_REF, payload=trigger_payload)
+                self.sensor_service.dispatch(trigger=self.TRIGGER_REF, payload=trigger_payload)
 
     def _get_trigger_payload_from_line(self, line):
         k8s_object = self._fix_utf8_enconding_and_eval(line)

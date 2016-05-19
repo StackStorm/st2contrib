@@ -24,7 +24,7 @@ class DripstatAlertSensor(PollingSensor):
                                                   config=config,
                                                   poll_interval=poll_interval)
         self._trigger_ref = 'dripstat.alert'
-        self._log = self._sensor_service.get_logger(__name__)
+        self._log = self.sensor_service.get_logger(__name__)
 
     def setup(self):
         self._api_key = self._config['api_key']
@@ -70,10 +70,10 @@ class DripstatAlertSensor(PollingSensor):
             'started_at_iso8601': datetime.fromtimestamp(epoch).isoformat(),
             'jvm_host': alert['jvmHost']
         }
-        self._sensor_service.dispatch(trigger=trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=trigger, payload=payload)
 
     def _get_last_alert_timestamp(self, app):
-        last_alert_timestamp = self._sensor_service.get_value("%s.last_alert_timestamp" % app)
+        last_alert_timestamp = self.sensor_service.get_value("%s.last_alert_timestamp" % app)
 
         if last_alert_timestamp:
             return int(last_alert_timestamp)
@@ -81,4 +81,4 @@ class DripstatAlertSensor(PollingSensor):
             return 0
 
     def _set_last_alert_timestamp(self, app, timestamp):
-        self._sensor_service.set_value(name='%s.last_alert_timestamp' % app, value=str(timestamp))
+        self.sensor_service.set_value(name='%s.last_alert_timestamp' % app, value=str(timestamp))
