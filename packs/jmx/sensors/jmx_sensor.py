@@ -19,7 +19,7 @@ class JMXSensor(PollingSensor):
                                         config=config,
                                         poll_interval=poll_interval)
         self._trigger_ref = 'jmx.metric'
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
         self._args = None
 
     def setup(self):
@@ -106,7 +106,7 @@ class JMXSensor(PollingSensor):
                 'value': metric['value']
             }
         }
-        self._sensor_service.dispatch(trigger=trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=trigger, payload=payload)
 
     def _parse_output(self, output):
         """

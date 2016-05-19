@@ -103,4 +103,4 @@ class JIRASensor(PollingSensor):
         payload['assignee'] = issue.raw['fields']['assignee']
         payload['fix_versions'] = issue.raw['fields']['fixVersions']
         payload['issue_type'] = issue.raw['fields']['issuetype']['name']
-        self._sensor_service.dispatch(trigger, payload)
+        self.sensor_service.dispatch(trigger, payload)

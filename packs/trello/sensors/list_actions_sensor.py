@@ -17,7 +17,7 @@ class TrelloListSensor(PollingSensor):
         Set defaults and validate YAML config metadata.
         """
         super(TrelloListSensor, self).__init__(sensor_service, config, poll_interval)
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
 
         list_actions_sensor = self._config.get('list_actions_sensor')
         if not list_actions_sensor:
@@ -52,15 +52,15 @@ class TrelloListSensor(PollingSensor):
 
             actions = l.fetch_actions(
                 filter=trello_list_config.get('filter') or None,
-                since=self._sensor_service.get_value(l.key_name)
+                since=self.sensor_service.get_value(l.key_name)
             )
 
             for action in reversed(actions):
                 self._logger.debug("[TrelloListSensor]: Found new action for Trello list: '%r'"
                            % action)
-                self._sensor_service.dispatch(trigger=self.TRIGGER, payload=action)
+                self.sensor_service.dispatch(trigger=self.TRIGGER, payload=action)
                 if is_date(action.get('date')):
-                    self._sensor_service.set_value(l.key_name, action.get('date'))
+                    self.sensor_service.set_value(l.key_name, action.get('date'))
 
     def _update_credentials_by_precedence(self, trello_list_config):
         """

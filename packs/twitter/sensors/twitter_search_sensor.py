@@ -16,7 +16,7 @@ class TwitterSearchSensor(PollingSensor):
                                                   config=config,
                                                   poll_interval=poll_interval)
         self._trigger_ref = 'twitter.matched_tweet'
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
 
     def setup(self):
         self._client = TwitterSearch(
@@ -77,16 +77,16 @@ class TwitterSearchSensor(PollingSensor):
         pass
 
     def _get_last_id(self):
-        if not self._last_id and hasattr(self._sensor_service, 'get_value'):
-            self._last_id = self._sensor_service.get_value(name='last_id')
+        if not self._last_id and hasattr(self.sensor_service, 'get_value'):
+            self._last_id = self.sensor_service.get_value(name='last_id')
 
         return self._last_id
 
     def _set_last_id(self, last_id):
         self._last_id = last_id
 
-        if hasattr(self._sensor_service, 'set_value'):
-            self._sensor_service.set_value(name='last_id', value=last_id)
+        if hasattr(self.sensor_service, 'set_value'):
+            self.sensor_service.set_value(name='last_id', value=last_id)
 
     def _dispatch_trigger_for_tweet(self, tweet):
         trigger = self._trigger_ref
@@ -108,4 +108,4 @@ class TwitterSearchSensor(PollingSensor):
             'text': tweet['text'],
             'url': url
         }
-        self._sensor_service.dispatch(trigger=trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=trigger, payload=payload)

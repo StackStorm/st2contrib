@@ -22,7 +22,7 @@ class SMTPSensor(Sensor):
                                          config=config)
 
         self._trigger = 'email.smtp.message'
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
         self._server = None
         self._listen_ip = self._config.get('smtp_listen_ip', '127.0.0.1')
         self._listen_port = self._config.get('smtp_listen_port', 1025)
@@ -31,7 +31,7 @@ class SMTPSensor(Sensor):
         self._logger.debug('[SMTPSensor]: entering setup')
         self._server = St2SMTPServer(localaddr=(self._listen_ip, self._listen_port),
                                      remoteaddr=None,
-                                     sensor_service=self._sensor_service,
+                                     sensor_service=self.sensor_service,
                                      logger=self._logger,
                                      trigger=self._trigger)
 
@@ -57,13 +57,13 @@ class St2SMTPServer(smtpd.SMTPServer):  # pylint: disable=no-member
         smtpd.SMTPServer.__init__(self, localaddr, remoteaddr)  # pylint: disable=no-member
         self._logger = logger
         self._trigger = trigger
-        self._sensor_service = sensor_service
+        self.sensor_service = sensor_service
 
     def process_message(self, peer, mailfrom, rcpttos, data):
         self._logger.debug('posting message from {} to {}'.format(mailfrom, rcpttos))
 
         message = self.parse_message(mailfrom, rcpttos, data)
-        self._sensor_service.dispatch(trigger=self._trigger, payload=message)
+        self.sensor_service.dispatch(trigger=self._trigger, payload=message)
         return
 
     def parse_message(self, mailfrom, rcpttos, data):

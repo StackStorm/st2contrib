@@ -26,7 +26,7 @@ class RabbitMQQueueSensor(Sensor):
     def __init__(self, sensor_service, config=None):
         super(RabbitMQQueueSensor, self).__init__(sensor_service=sensor_service, config=config)
 
-        self._logger = self._sensor_service.get_logger(name=self.__class__.__name__)
+        self._logger = self.sensor_service.get_logger(name=self.__class__.__name__)
         self.host = self._config['sensor_config']['host']
         self.username = self._config['sensor_config']['username']
         self.password = self._config['sensor_config']['password']
@@ -82,7 +82,7 @@ class RabbitMQQueueSensor(Sensor):
 
         payload = {"queue": queue, "body": body}
         try:
-            self._sensor_service.dispatch(trigger="rabbitmq.new_message", payload=payload)
+            self.sensor_service.dispatch(trigger="rabbitmq.new_message", payload=payload)
         finally:
             self.channel.basic_ack(delivery_tag=method.delivery_tag)
 

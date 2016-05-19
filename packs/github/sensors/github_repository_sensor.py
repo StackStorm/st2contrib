@@ -19,7 +19,7 @@ class GithubRepositorySensor(PollingSensor):
                                                      config=config,
                                                      poll_interval=poll_interval)
         self._trigger_ref = 'github.repository_event'
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
 
         self._client = None
         self._repositories = []
@@ -101,9 +101,9 @@ class GithubRepositorySensor(PollingSensor):
         :param name: Repository name.
         :type name: ``str``
         """
-        if not self._last_event_ids.get(name, None) and hasattr(self._sensor_service, 'get_value'):
+        if not self._last_event_ids.get(name, None) and hasattr(self.sensor_service, 'get_value'):
             key_name = 'last_id.%s' % (name)
-            self._last_event_ids[name] = self._sensor_service.get_value(name=key_name)
+            self._last_event_ids[name] = self.sensor_service.get_value(name=key_name)
 
         return self._last_event_ids.get(name, None)
 
@@ -114,9 +114,9 @@ class GithubRepositorySensor(PollingSensor):
         """
         self._last_event_ids[name] = last_id
 
-        if hasattr(self._sensor_service, 'set_value'):
+        if hasattr(self.sensor_service, 'set_value'):
             key_name = 'last_id.%s' % (name)
-            self._sensor_service.set_value(name=key_name, value=last_id)
+            self.sensor_service.set_value(name=key_name, value=last_id)
 
     def _handle_event(self, repository, event):
         if event.type not in self.EVENT_TYPE_WHITELIST:
@@ -153,7 +153,7 @@ class GithubRepositorySensor(PollingSensor):
 
         event_specific_payload = self._get_payload_for_event(event=event)
         payload['payload'] = event_specific_payload
-        self._sensor_service.dispatch(trigger=trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=trigger, payload=payload)
 
     def _get_payload_for_event(self, event):
         payload = event.payload or {}

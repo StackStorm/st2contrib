@@ -47,14 +47,14 @@ class OctopusDeploySensor(PollingSensor):
         return start + self.client.host + ":" + str(self.client.port) + "/api/"
 
     def _get_last_date(self):
-        self._last_date = self._sensor_service.get_value(name=self._store_key)
+        self._last_date = self.sensor_service.get_value(name=self._store_key)
         if self._last_date is None:
             return None
         return time.strptime(self._last_date, '%Y-%m-%dT%H:%M:%S')
 
     def _set_last_date(self, last_date):
         self._last_date = time.strftime('%Y-%m-%dT%H:%M:%S', last_date)
-        self._sensor_service.set_value(name=self._store_key,
+        self.sensor_service.set_value(name=self._store_key,
                                        value=self._last_date)
 
     def _to_triggers(self, items):
@@ -69,7 +69,7 @@ class OctopusDeploySensor(PollingSensor):
 
     def _dispatch_trigger_for_payload(self, trigger_payload):
         trigger = self._trigger_ref
-        self._sensor_service.dispatch(trigger=trigger, payload=trigger_payload)
+        self.sensor_service.dispatch(trigger=trigger, payload=trigger_payload)
 
     def make_post_request(self, action, payload):
         response = requests.post(self._build_uri() + action,

@@ -60,7 +60,7 @@ class IRCSensor(Sensor):
     def __init__(self, sensor_service, config=None):
         super(IRCSensor, self).__init__(sensor_service=sensor_service,
                                         config=config)
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
 
         split = self._config['server'].split(':')
         self._server_host = split[0]
@@ -108,7 +108,7 @@ class IRCSensor(Sensor):
             'timestamp': event.timestamp,
             'message': event.arguments[0]
         }
-        self._sensor_service.dispatch(trigger=trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=trigger, payload=payload)
 
     def _handle_privmsg(self, connection, event):
         trigger = 'irc.privmsg'
@@ -120,7 +120,7 @@ class IRCSensor(Sensor):
             'timestamp': event.timestamp,
             'message': event.arguments[0]
         }
-        self._sensor_service.dispatch(trigger=trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=trigger, payload=payload)
 
     def _handle_join(self, connection, event):
         trigger = 'irc.join'
@@ -132,7 +132,7 @@ class IRCSensor(Sensor):
             'timestamp': event.timestamp,
             'channel': event.target
         }
-        self._sensor_service.dispatch(trigger=trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=trigger, payload=payload)
 
     def _handle_part(self, connection, event):
         trigger = 'irc.part'
@@ -144,4 +144,4 @@ class IRCSensor(Sensor):
             'timestamp': event.timestamp,
             'channel': event.target
         }
-        self._sensor_service.dispatch(trigger=trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=trigger, payload=payload)

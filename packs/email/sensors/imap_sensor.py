@@ -31,7 +31,7 @@ class IMAPSensor(PollingSensor):
                                          poll_interval=poll_interval)
 
         self._trigger = 'email.imap.message'
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
 
         self._max_attachment_size = self._config.get('max_attachment_size',
                                                      DEFAULT_MAX_ATTACHMENT_SIZE)
@@ -163,7 +163,7 @@ class IMAPSensor(PollingSensor):
             result = self._download_and_store_message_attachments(message=message)
             payload['attachments'] = result
 
-        self._sensor_service.dispatch(trigger=self._trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=self._trigger, payload=payload)
 
     def _download_and_store_message_attachments(self, message):
         """
@@ -192,7 +192,7 @@ class IMAPSensor(PollingSensor):
             else:
                 value = base64.b64encode(content)
 
-            self._sensor_service.set_value(name=datastore_key, value=value,
+            self.sensor_service.set_value(name=datastore_key, value=value,
                                            ttl=self._attachment_datastore_ttl,
                                            local=False)
             item = {

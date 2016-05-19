@@ -9,7 +9,7 @@ class MmonitEventsSensor(PollingSensor):
                                                  poll_interval=poll_interval)
 
     def setup(self):
-        self._logger = self._sensor_service.get_logger(name=self.__class__.__name__)
+        self._logger = self.sensor_service.get_logger(name=self.__class__.__name__)
         self.url = self._config['shared_sensors_config']['host'].strip('/')
         self.user = self._config['shared_sensors_config']['username']
         self.password = self._config['shared_sensors_config']['password']
@@ -41,8 +41,8 @@ class MmonitEventsSensor(PollingSensor):
             payload = {'host': event['hostname'], 'id': event['id'],
                        'event': event['event'], 'servicename': event['servicename'],
                        'full_data': event}
-            self._sensor_service.dispatch(trigger='mmonit.new_event', payload=payload)
-            self._sensor_service.set_value(str(event['id']), event['id'])
+            self.sensor_service.dispatch(trigger='mmonit.new_event', payload=payload)
+            self.sensor_service.set_value(str(event['id']), event['id'])
 
     def cleanup(self):
         self.session.get('{}/login/logout.csp'.format(self.url))
@@ -55,17 +55,17 @@ class MmonitEventsSensor(PollingSensor):
         then we remove them so they can be triggered again
         in case the alert arises again"""
         active_events = [str(item['id']) for item in events['records']]
-        for k in self._sensor_service.list_values():
+        for k in self.sensor_service.list_values():
             if str(k.value) not in active_events:
                 self._logger.debug('Event {} is no longer active, '
                                    'deleting from the datastore'.format(k.value))
-                self._sensor_service.delete_value(k.value)
+                self.sensor_service.delete_value(k.value)
 
     def _clear_list(self, events):
         """Removes already triggered events from the events list.
         This makes long standing alerts
         that had already been triggered, not get triggered again."""
-        triggered_events = [str(kvp.value) for kvp in self._sensor_service.list_values()]
+        triggered_events = [str(kvp.value) for kvp in self.sensor_service.list_values()]
         new_list = []
         for item in events['records']:
             if str(item['id']) in triggered_events:

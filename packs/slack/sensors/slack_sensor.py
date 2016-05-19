@@ -25,7 +25,7 @@ class SlackSensor(PollingSensor):
         super(SlackSensor, self).__init__(sensor_service=sensor_service,
                                           config=config,
                                           poll_interval=poll_interval)
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
         self._token = self._config['sensor']['token']
         self._strip_formatting = self._config['sensor'].get('strip_formatting',
                                                             False)
@@ -81,7 +81,7 @@ class SlackSensor(PollingSensor):
         """
         if not self._last_message_timestamp:
             name = self.DATASTORE_KEY_NAME
-            value = self._sensor_service.get_value(name=name)
+            value = self.sensor_service.get_value(name=name)
             self._last_message_timestamp = int(value) if value else 0
 
         return self._last_message_timestamp
@@ -90,7 +90,7 @@ class SlackSensor(PollingSensor):
         self._last_message_timestamp = last_message_timestamp
         name = self.DATASTORE_KEY_NAME
         value = str(last_message_timestamp)
-        self._sensor_service.set_value(name=name, value=value)
+        self.sensor_service.set_value(name=name, value=value)
         return last_message_timestamp
 
     def _populate_cache(self, user_data, channel_data, group_data):
@@ -184,7 +184,7 @@ class SlackSensor(PollingSensor):
             'text': text
         }
 
-        self._sensor_service.dispatch(trigger=trigger, payload=payload)
+        self.sensor_service.dispatch(trigger=trigger, payload=payload)
 
     def _handle_message_ignore_errors(self, data):
         try:

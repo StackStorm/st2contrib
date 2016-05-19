@@ -10,7 +10,7 @@ class SignalRHubSensor(Sensor):
     def __init__(self, sensor_service, config=None):
         super(SignalRHubSensor, self).__init__(sensor_service=sensor_service,
                                                config=config)
-        self._logger = self._sensor_service.get_logger(__name__)
+        self._logger = self.sensor_service.get_logger(__name__)
         self.url = config['hub_url']
         self.hub_name = config['hub_name']
         self._trigger_ref = 'signalr.message_received'
@@ -31,7 +31,7 @@ class SignalRHubSensor(Sensor):
 
     def message_received(self, message):
         self._logger.debug('Connection: new notification.' % message)
-        self._sensor_service.dispatch(trigger=self._trigger_ref,
+        self.sensor_service.dispatch(trigger=self._trigger_ref,
                                       payload={message: message})
 
     def run(self):

@@ -72,7 +72,7 @@ class DockerSensor(PollingSensor):
     def _dispatch_trigger(self, trigger, container):
         payload = {}
         payload['container_info'] = container
-        self._sensor_service.dispatch(trigger, payload)
+        self.sensor_service.dispatch(trigger, payload)
 
     def _get_active_containers(self):
         opts = self._ps_opts
