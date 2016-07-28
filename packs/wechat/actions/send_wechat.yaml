@@ -1,0 +1,35 @@
+---
+  name: "send_wechat"
+  runner_type: "python-script"
+  description: "Send an message to wechat enterprise account."
+  enabled: true
+  entry_point: "wechatnotifier.py"
+  parameters:
+    corpID:
+      type: "string"
+      description: "corpId in Wechat group"
+      required: true
+    corpSecret:
+      type: "string"
+      description: "secret token in wechat group"
+      required: true
+    agentid:
+      type: "string"
+      description: "application id in wechat"
+      required: true
+    message:
+      type: "string"
+      description: "Message to send in message "
+      required: true
+    touser:
+      type: "string"
+      description: "account list contacnated with |"
+      required: false
+    togroup:
+      type: "string"
+      description: "group list contacnated with |"
+      required: false
+    totag:
+      type: "string"
+      description: "tag list contacnated with |"
+      required: false
