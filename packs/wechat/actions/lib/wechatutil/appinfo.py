@@ -1,4 +1,3 @@
-import json
 class AppInfo:
     def __init__(self, **kwargs):
         self.agentid = kwargs['agentid']
