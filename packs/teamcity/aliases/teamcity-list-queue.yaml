@@ -1,0 +1,27 @@
+---
+name: teamcity_list_queue
+pack: teamcity
+description: "Retrieve current TeamCity build queue."
+action_ref: "teamcity.get_build_queue"
+formats:
+  - "teamcity queue"
+ack:
+  format: "Retrieving the build queue."
+result:
+  format: |
+    {% if execution.status != 'succeeded' %}
+    Failed!
+    {% else %}
+
+    {% if execution.result.result.count > 0 %}
+
+    Build Queue Summary:
+    {% for build in execution.result.result.build %}
+    * {{ build.id }} - {{ build.buildTypeId }}
+    {% endfor %}
+
+    {% else %}
+    Build queue is empty!
+    {% endif %}
+
+    {% endif %}

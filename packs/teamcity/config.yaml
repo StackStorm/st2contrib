@@ -1,0 +1,6 @@
+---
+# Configuration parameters for your TeamCity installation.
+url: ""
+username: ""
+password: ""
+version: ""

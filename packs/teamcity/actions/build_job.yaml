@@ -1,0 +1,15 @@
+---
+name: build_job
+runner_type: run-python
+description: Initiate TeamCity job build.
+enabled: true
+entry_point: build_job.py
+parameters:
+  build_config_id:
+    type: string
+    description: Build configuration ID.
+    required: true
+  branch_name:
+    type: string
+    description: Branch name to be used for build configuration.
+    default: "develop"
