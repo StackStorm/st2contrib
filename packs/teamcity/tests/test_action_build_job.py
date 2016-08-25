@@ -1,6 +1,7 @@
+from build_job import BuildJobAction
+
 from teamcity_base_test_case import TeamCityBaseActionTestCase
 
-from build_job import BuildJobAction
 
 class BuildJobActionTestCase(TeamCityBaseActionTestCase):
     __test__ = True
