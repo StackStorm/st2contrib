@@ -1,5 +1,5 @@
-import yaml
 import json
+import yaml
 
 import requests_mock
 
@@ -9,7 +9,7 @@ from st2tests.base import BaseActionTestCase
 class TeamCityBaseActionTestCase(BaseActionTestCase):
     __test__ = False
 
-    def setUp(self):
+    def setup(self):
         super(TeamCityBaseActionTestCase, self).setUp()
 
         self._blank_config = self.load_yaml('blank.yaml')
@@ -50,11 +50,10 @@ class TeamCityBaseActionTestCase(BaseActionTestCase):
 
         return action, adapter
 
-     def _get_action_status_code(self, method, url, status_code):
+    def _get_action_status_code(self, method, url, status_code):
         action, adapter = self._get_mocked_action()
         action.url = "mock://example.teamcityagent.com:8080/"
 
-        adapter.register_uri(method,
-                             url,
-                             status_code=status_code)
+        adapter.register_uri(method, url, status_code=status_code)
+
         return action, adapter
