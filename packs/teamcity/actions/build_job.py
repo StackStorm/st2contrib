@@ -1,7 +1,7 @@
 from lib.action import TeamCityAction
 
 
-class BuildJob(TeamCityAction):
+class BuildJobAction(TeamCityAction):
 
     def run(self, build_config_id, branch_name=None):
         request = '''<build branchName="%s">
