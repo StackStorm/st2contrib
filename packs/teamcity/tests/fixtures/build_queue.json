@@ -1,0 +1,14 @@
+{
+  "count": 1,
+  "href": "/httpAuth/app/rest/buildQueue",
+  "build": [
+    {
+      "id": 12345,
+      "buildTypeId": "Test_Build_Type_Id",
+      "state": "queued",
+      "branchName": "default",
+      "href": "/httpAuth/app/rest/buildQueue/id:12345",
+      "webUrl": "http://example.teamcityagent.net:8080/viewQueued.html?itemId=12345"
+    }
+  ]
+}

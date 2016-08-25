@@ -1,0 +1,22 @@
+{
+  "count": 2,
+  "href": "/httpAuth/app/rest/buildTypes",
+  "buildType": [
+    {
+      "id": "Example_DevDebug",
+      "name": "Example Dev - Debug",
+      "projectName": "EDD",
+      "projectId": "Edd",
+      "href": "/httpAuth/app/rest/buildTypes/id:Example_DevDebug",
+      "webUrl": "http://example.teamcityagent.net:8080/viewType.html?buildTypeId=Example_DevDebug"
+    },
+    {
+      "id": "Test_Build_Type_Id",
+      "name": "Test Build Type Id",
+      "projectName": "TestBuild",
+      "projectId": "TBTI",
+      "href": "/httpAuth/app/rest/buildTypes/id:Test_Build_Type_Id",
+      "webUrl": "http://example.teamcityagent.net:8080/viewType.html?buildTypeId=Test_Build_Type_Id"
+    }
+  ]
+}

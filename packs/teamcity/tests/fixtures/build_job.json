@@ -1,0 +1,48 @@
+{
+  "id": 12345,
+  "buildTypeId": "Test_Build_Type_Id",
+  "state": "queued",
+  "branchName": "default",
+  "href": "/httpAuth/app/rest/buildQueue/id:12345",
+  "webUrl": "http://example.teamcityagent.net:8080/viewQueued.html?itemId=12345",
+  "buildType": {
+    "id": "Test_Build_Type_Id",
+    "name": "Default",
+    "description": "Synchronize the Test Build with StackStorm",
+    "projectName": "Test Build :: Type Id",
+    "projectId": "Test_Build",
+    "href": "/httpAuth/app/rest/buildTypes/id:Test_Build_Type_Id",
+    "webUrl": "http://rfbuildagent.cloudapp.net:8080/viewType.html?buildTypeId=Test_Build_Type_Id"
+  },
+  "running-info": {
+    "percentageComplete": 0,
+    "elapsedSeconds": 0,
+    "estimatedTotalSeconds": 20,
+    "currentStageText": "Collecting changes in 1 VCS root: Loading current repository state for VCS root '%conf.GitProjectName%'",
+    "outdated": false,
+    "probablyHanging": false
+  },
+  "queuedDate": "20160824T193830-0500",
+  "triggered": {
+    "type": "user",
+    "date": "20160824T193830-0500",
+    "user": {
+      "username": "test.user",
+      "name": "Test User",
+      "id": 20,
+      "href": "/httpAuth/app/rest/users/id:20"
+    }
+  },
+  "changes": {
+    "href": "/httpAuth/app/rest/changes?locator=build:(id:12345)"
+  },
+  "revisions": {
+    "count": 0
+  },
+  "compatibleAgents": {
+    "href": "/httpAuth/app/rest/buildQueue/id:12345/compatibleAgents"
+  },
+  "artifacts": {
+    "href": "/httpAuth/app/rest/builds/id:12345/artifacts/children/"
+  }
+}
