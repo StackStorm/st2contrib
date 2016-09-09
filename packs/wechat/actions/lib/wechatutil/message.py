@@ -1,4 +1,5 @@
 
+
 class Message:
     msgtype = 'message'
 
@@ -20,12 +21,13 @@ class Message:
 class TextMessage(Message):
     msgtype = 'text'
 
-    def setcontent(self,msg):
+    def setcontent(self, msg):
         self.args[self.msgtype] = {"content": msg}
 
+
 class ResourceMessage(Message):
-    def setcontent(self,mediaid):
-        self.args[self.msgtype] ={"media_id": mediaid}
+    def setcontent(self, mediaid):
+        self.args[self.msgtype] = {"media_id": mediaid}
 
 
 class ImageMessage(ResourceMessage):
@@ -44,7 +46,7 @@ class VideoMessage(Message):
     msgtype = 'video'
 
     def setcontent(self, mediaid, title, description):
-        self.args[self.msgtype]={'media_id': mediaid, 'title': title, 'description': description}
+        self.args[self.msgtype] = {'media_id': mediaid, 'title': title, 'description': description}
 
 
 class NewsMessage(Message):
@@ -58,7 +60,8 @@ class MpNewsMessage(Message):
     msgtype = 'mpnews'
 
     def setcontent(self, *articles):
-        self.args[self.msgtype] ={"articles": articles}
+        self.args[self.msgtype] = {"articles": articles}
+
 
 class MpNewsResourceMessage(ResourceMessage):
     msgtype = 'mpnews'

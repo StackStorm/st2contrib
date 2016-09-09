@@ -1,6 +1,8 @@
 from lib.wechatutil.appinfo import AppInfo
+
+
 class WechatApplication:
-    def __init__(self,**kwargs):
+    def __init__(self, **kwargs):
         self.appinfo = AppInfo(kwargs)
         self.description = kwargs['description']
         self.allow_userinfos = kwargs['allow_userinfos']['user']

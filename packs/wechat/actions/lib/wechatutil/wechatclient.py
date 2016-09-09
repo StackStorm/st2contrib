@@ -1,6 +1,6 @@
 from lib.wechatutil.sendmessages import send_msg
 from lib.wechatutil.wechatrequest import WechatRequest
-from lib.wechatutil.message import *
+from lib.wechatutil.message import TextMessage
 
 
 class WechatClient:
@@ -15,10 +15,3 @@ class WechatClient:
         rc, msg = send_msg(msg, self.connfactory)
         if rc != 0:
             raise ValueError(msg)
-
-
-
-
-
-
-

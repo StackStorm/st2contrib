@@ -19,17 +19,17 @@
       required: true
     message:
       type: "string"
-      description: "Message to send in message "
+      description: "Message to send"
       required: true
     touser:
       type: "string"
-      description: "account list contacnated with |"
+      description: "account list concatenated with |"
       required: false
     togroup:
       type: "string"
-      description: "group list contacnated with |"
+      description: "group list concatenated with |"
       required: false
     totag:
       type: "string"
-      description: "tag list contacnated with |"
+      description: "tag list concatenated with |"
       required: false

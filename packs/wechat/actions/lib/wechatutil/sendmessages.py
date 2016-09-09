@@ -8,6 +8,3 @@ def send_msg(message, factory):
         factory.refreshtoken()
         response = factory.post(apiUrl, data=json.dumps(message.args))
     return response['errcode'], response['errmsg']
-
-
-

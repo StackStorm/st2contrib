@@ -21,13 +21,13 @@ class WechatRequest:
         if customheader is not None:
             header.update(customheader)
         response = self.session.get(url, params=params, headers=header)
-        return response.json();
+        return response.json()
 
     def post(self, url, data, customheader=None):
         header = self.defaultheader
         if customheader is not None:
             header.update(customheader)
-        response = self.session.post(url+"?access_token="+self.token, data=data, headers=header)
+        response = self.session.post(url + "?access_token=" + self.token, data=data, headers=header)
         return response.json()
 
     def refreshtoken(self):
