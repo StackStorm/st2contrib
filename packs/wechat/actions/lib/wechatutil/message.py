@@ -1,6 +1,6 @@
 
 
-class Message:
+class Message(object):
     msgtype = 'message'
 
     def __init__(self):

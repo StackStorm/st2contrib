@@ -3,7 +3,7 @@ import requests
 from lib.wechatutil.gettoken import gettoken
 
 
-class WechatRequest:
+class WechatRequest(object):
 
     defaultheader = {'content-type': 'application/json; charset=utf8'}
 
@@ -33,4 +33,4 @@ class WechatRequest:
     def refreshtoken(self):
         rc, self.token, errmsg = gettoken(self.corpID, self.corpSecret, self.session)
         if rc != 0:
-            raise errmsg
+            raise ValueError(errmsg)

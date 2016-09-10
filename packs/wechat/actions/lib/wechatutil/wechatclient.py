@@ -3,7 +3,7 @@ from lib.wechatutil.wechatrequest import WechatRequest
 from lib.wechatutil.message import TextMessage
 
 
-class WechatClient:
+class WechatClient(object):
     def __init__(self, corpId, corpSecret):
         self.connfactory = WechatRequest(corpId, corpSecret)
 
