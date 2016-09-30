@@ -13,5 +13,5 @@ class system_chassis_name(Action):
             test=test,
             callback=callback
         ) as dev:
-            dev.system.chassis_name(**kwargs)
+            print dev.system.chassis_name(**kwargs)
         return 0
