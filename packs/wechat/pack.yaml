@@ -1,0 +1,8 @@
+name: wechatEnterpriseNotifier
+pack: wechat
+description: Send message to applications in Wechat Enterprise Account
+version: 0.1.0
+author: martindlut
+email: fanshangxiang@gmail.com
+enabled: true
+resource_ref: wechat.notifier
