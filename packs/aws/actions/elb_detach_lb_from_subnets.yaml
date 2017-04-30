@@ -1,0 +1,25 @@
+description: ''
+enabled: true
+entry_point: run.py
+name: elb_detach_from_subnet
+parameters:
+  action:
+    default: detach_lb_from_subnets
+    immutable: true
+    type: string
+  cls:
+    default: ELBConnection
+    immutable: true
+    type: string
+  name:
+    type: string
+    required: true
+  subnets:
+    type: array
+    required: true
+  module_path:
+    default: boto.ec2.elb
+    immutable: true
+    type: string
+runner_type: run-python
+
