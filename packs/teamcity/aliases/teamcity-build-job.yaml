@@ -1,0 +1,20 @@
+---
+name: teamcity_build_job
+pack: teamcity
+description: "Trigger a build on the TeamCity server."
+action_ref: "teamcity.build_job"
+formats:
+  - "teamcity build {{build_config_id}}"
+  - "teamcity build {{build_config_id}} {{branch_name}}"
+ack:
+  format: "Triggering build."
+result:
+  format: |
+    {% if execution.status != 'succeeded' %}
+    Failed!
+    {% else %}
+
+    Build Results:
+    {{ execution.result.result }}
+
+    {% endif %}

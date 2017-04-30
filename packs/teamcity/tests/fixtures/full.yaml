@@ -1,0 +1,5 @@
+---
+url: "http://example.teamcityagent.com:8080"
+username: "testuser"
+password: "testpassword"
+version: ""
